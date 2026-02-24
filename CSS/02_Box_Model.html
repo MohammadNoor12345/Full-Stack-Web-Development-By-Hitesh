@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Box Model Example</title>
+
+    <!-- INTERNAL CSS -->
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Common Box */
+        .box-model-demo {
+            width: 300px;
+            height: 200px;
+            padding: 20px; /* it means 20px left and right. so total 40px */
+            border: 5px solid #333; /* it means 5px left and right. so total 10px  for Border*/
+            margin: 30px;
+            background-color: #f0f0f0;
+        }
+
+        /* Content-box (default) */
+        .content-box {
+            box-sizing: content-box;
+            background-color: #ffcccc;
+        }
+
+        /* Border-box */
+        .border-box {
+            box-sizing: border-box;
+            background-color: #ccffcc;
+        }
+
+        .box-model-demo p {
+            margin: 0;
+        }
+
+        /* Highlight spans */
+        .highlight {
+            background-color: yellow;
+            display: inline-block;
+            padding: 2px 4px;
+        }
+
+        /* Inline element example */
+        .inline-example {
+            background-color: #cce6ff;
+            padding: 10px;
+            margin: 10px;
+
+            /* These are ignored for inline elements */
+            width: 200px;
+            height: 100px;
+        }
+
+        /* Block element example */
+        .block-example {
+            background-color: #ffccff;
+            padding: 10px;
+            margin: 10px;
+            width: 200px;
+            height: 100px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS Box Model Example</h1>
+
+    <h2>Content-box (Default)</h2>
+    <div class="box-model-demo content-box">
+        <p>This is a content-box element.</p>
+        <p>Width: 300px + 40px (padding) + 10px (border) = 350px</p>
+        <p>Height: 200px + 40px (padding) + 10px (border) = 250px</p>
+    </div>
+
+    <h2>Border-box</h2>
+    <div class="box-model-demo border-box">
+        <p>This is a border-box element.</p>
+        <p>Width: 300px (includes padding & border)</p>
+        <p>Height: 200px (includes padding & border)</p>
+    </div>
+
+    <h2>Inline vs Block Elements</h2>
+
+    <p>
+        This is a paragraph with an
+        <span class="inline-example">inline element</span>
+        inside. Inline elements do NOT respect width and height.
+    </p>
+
+    <div class="block-example">
+        This is a block-level element. It starts on a new line and respects
+        width and height.
+    </div>
+
+    <h2>Box Model Components</h2>
+    <p>The box model consists of:</p>
+
+    <ul>
+        <li>
+            <span class="highlight">Content</span> – Actual text or image
+        </li>
+        <li>
+            <span class="highlight">Padding</span> – Space inside the border
+        </li>
+        <li>
+            <span class="highlight">Border</span> – Surrounds padding & content
+        </li>
+        <li>
+            <span class="highlight">Margin</span> – Space outside the border
+        </li>
+    </ul>
+
+</body>
+</html>
